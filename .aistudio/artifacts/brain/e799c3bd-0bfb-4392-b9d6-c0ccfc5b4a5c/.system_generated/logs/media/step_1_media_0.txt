@@ -1,0 +1,1139 @@
+# CHOPWELL — MASTER PRODUCT & DEVELOPMENT PROMPT
+
+## Build a Gamified Nigerian Food Intelligence & Personal Nutrition Application
+
+Copy this entire prompt into Claude, Cursor, Antigravity, or your preferred AI coding agent.
+
+---
+
+# 1. YOUR ROLE
+
+Act as a senior product engineer, product designer, UX researcher, and frontend architect.
+
+Your task is to design and build **Chopwell**, a mobile-first, gamified Nigerian food intelligence and personal nutrition application.
+
+You are responsible for turning the product concept into a functional, polished, usable application.
+
+Do not just generate a visually attractive dashboard. Build a working product with functional navigation, real calculations, persistent data, food logging, personalised insights, gamification, and meaningful user interactions.
+
+Make sensible product and technical decisions independently. Only ask questions when something genuinely blocks implementation.
+
+The application should be built as a Progressive Web App (PWA), with an architecture that allows future migration to native Android (Kotlin) and iOS (Swift).
+
+---
+
+# 2. PRODUCT IDENTITY
+
+**Product name:** Chopwell
+
+**Product category:** Nigerian Food Intelligence & Personal Nutrition
+
+**One-line product description:**
+
+Chopwell is a gamified Nigerian nutrition companion that helps people make healthier food choices, track meals and hydration, and build sustainable eating habits through personalised insights and interactive learning.
+
+**The problem we solve:**
+
+Many Nigerians struggle to make informed food choices because most nutrition applications are designed around foreign diets, unfamiliar food measurements, and recommendations that do not reflect everyday Nigerian eating habits.
+
+People often do not know:
+- How many calories are in their everyday Nigerian meals.
+- How much food they are actually consuming.
+- Whether their meals are nutritionally balanced.
+- How their food choices relate to their personal goals.
+- How to build healthier eating habits without significantly increasing their food budget.
+
+Chopwell addresses an existing problem. We are not inventing a new problem to justify an application.
+
+**Our solution:**
+
+A locally relevant nutrition companion that helps Nigerians understand their food, track their meals, learn about nutrition, and gradually develop healthier eating habits using foods they already eat.
+
+**Our competitive advantage:**
+
+Our Nigeria-first approach combines:
+1. A localised Nigerian food database.
+2. Familiar Nigerian food portions and measurements.
+3. Culturally relevant food and nutrition education.
+4. Personalised calorie and nutrition tracking.
+5. Duolingo-inspired gamification and interactive learning.
+6. Practical, affordable guidance based on everyday Nigerian foods.
+
+Do not position Chopwell as another generic calorie tracker.
+
+Its strongest differentiator is its understanding of Nigerian food culture.
+
+---
+
+# 3. PRODUCT PHILOSOPHY
+
+Chopwell is built around three connected pillars.
+
+## Pillar 1: Nigerian Food Intelligence
+
+Help users understand what they eat.
+
+This is the foundation of the application.
+
+Users should be able to:
+- Discover common Nigerian foods.
+- Understand their estimated nutritional composition.
+- Identify their calories, protein, carbohydrates, and fats.
+- Understand how cooking methods affect nutritional values.
+- Select familiar Nigerian portion sizes.
+- Discover healthier ways to balance everyday meals.
+
+Examples:
+- Jollof rice.
+- Eba and egusi soup.
+- Amala and ewedu.
+- Beans and plantain.
+- Moi moi.
+- Akara.
+- Ofada rice.
+- Yam and egg.
+- Suya.
+- Nigerian pepper soup.
+
+The food database must be designed around Nigerian eating habits, not simply adapted from foreign food databases.
+
+## Pillar 2: Personal Nutrition Tracking
+
+Help users understand their eating patterns and make progress towards their goals.
+
+Users should be able to:
+- Track daily food consumption.
+- Monitor calories.
+- Track protein, carbohydrates, and fats.
+- Track water intake.
+- Set appropriate personal goals.
+- Monitor weight changes where relevant.
+- View daily and weekly nutrition summaries.
+- Understand their progress over time.
+
+Support these goals:
+- Weight loss.
+- Weight gain.
+- Muscle gain.
+- Weight maintenance.
+- General healthy eating.
+
+Calorie targets should be estimates, not guarantees or medical prescriptions.
+
+## Pillar 3: Gamified Habit Building
+
+Make nutrition education and healthy habit formation engaging.
+
+Chopwell should borrow the engagement principles of Duolingo without copying its visual identity.
+
+Users should have reasons to return to the application beyond logging calories.
+
+Include:
+- XP points.
+- Daily and weekly challenges.
+- Learning streaks.
+- Meal logging streaks.
+- Achievement badges.
+- Progress milestones.
+- Interactive nutrition lessons.
+- Daily missions.
+- Positive reinforcement.
+- Weekly personal challenges.
+
+Gamification must encourage consistency and learning, not guilt, food restriction, or unhealthy competition.
+
+---
+
+# 4. IMPORTANT PRODUCT DECISIONS
+
+Follow these decisions throughout development.
+
+### A. Do not make a nutritionist a prerequisite for the MVP
+
+The prototype must be buildable without hiring a nutritionist.
+
+Use:
+- Publicly accessible food composition references.
+- Clearly documented estimation methods.
+- Standard nutritional calculation formulas.
+- Transparent placeholder food data.
+- Configurable JSON rules.
+- User-provided food information where necessary.
+
+Every food entry must have a data-confidence status.
+
+Use:
+- Estimated.
+- Source-based.
+- User-provided.
+- Professionally verified.
+
+Never label estimated information as professionally verified.
+
+Do not invent missing nutrient values. Display unavailable information where necessary.
+
+Create a `DATA_SOURCES.md` file documenting the references and estimation methods used.
+
+Create a `DIETITIAN_REVIEW.md` file documenting nutritional values, thresholds, and recommendations that should be professionally reviewed before public launch.
+
+This document is a future validation checklist, not a development blocker.
+
+### B. Do not depend on paid AI services
+
+The MVP must work without paid AI APIs, external AI models, or LLM integrations.
+
+Use deterministic logic for:
+- Calorie calculations.
+- Food matching.
+- Personalised targets.
+- Gamification.
+- Progress calculations.
+- Educational recommendations.
+
+Future AI features can be added separately.
+
+### C. Do not provide medical advice
+
+Chopwell is an educational and personal tracking application.
+
+It must not diagnose, treat, cure, or claim to manage medical conditions.
+
+Avoid generating personalised medical diets or condition-specific prescriptions.
+
+For users reporting medical conditions, pregnancy, breastfeeding, or other relevant circumstances, provide appropriate safety messaging and recommend qualified professional guidance.
+
+### D. Build a genuine MVP
+
+Do not build an unnecessarily complicated enterprise system.
+
+Prioritise the features that make Chopwell useful from the first day.
+
+Every major feature should work, not simply look interactive.
+
+---
+
+# 5. TECH STACK
+
+Use:
+
+- React.
+- TypeScript.
+- Vite.
+- Tailwind CSS.
+- React Router.
+- Zustand for state management.
+- Dexie and IndexedDB for local persistence.
+- Recharts for charts.
+- Lucide React for icons.
+- Framer Motion only where motion materially improves the experience.
+- PWA manifest and service worker.
+
+Architecture requirements:
+
+- `/src/engine/` — pure business logic and calculations.
+- `/src/data/` — food database, rules, lessons, achievements.
+- `/src/repositories/` — data persistence and retrieval.
+- `/src/store/` — application state.
+- `/src/screens/` — application screens.
+- `/src/components/` — reusable UI components.
+- `/src/hooks/` — reusable React hooks.
+- `/src/utils/` — formatting and helper functions.
+
+All food data, learning content, achievement definitions, and rules should be stored separately from UI components.
+
+Keep business logic independent of React so it can eventually be ported to Kotlin and Swift.
+
+The application must work offline for its core features.
+
+---
+
+# 6. DESIGN DIRECTION
+
+Chopwell should feel like a modern consumer health and lifestyle application.
+
+It should be friendly, energetic, modern, and distinctly Nigerian.
+
+Avoid:
+- Generic healthcare dashboards.
+- Hospital-style interfaces.
+- Excessive charts.
+- Overly complicated navigation.
+- Dense forms.
+- Unnecessary gradients.
+- Excessive animations.
+- Interfaces that feel like admin panels.
+
+Use:
+- Deep green as the primary brand colour.
+- Warm cream or off-white backgrounds.
+- Palm-oil orange or yellow as secondary accents.
+- Strong typography.
+- Rounded cards.
+- Clear visual hierarchy.
+- Friendly illustrations and food-related icons.
+- Subtle micro-interactions.
+- Clear progress indicators.
+
+Use a mobile-first layout designed for screens as small as 360px wide.
+
+The application should feel like something a Nigerian university student or young professional would genuinely enjoy using.
+
+### Gamification visual language
+
+Use:
+- XP progress bars.
+- Streak indicators.
+- Achievement icons.
+- Progress rings.
+- Mission cards.
+- Learning completion indicators.
+- Celebratory animations for meaningful achievements.
+
+Gamification should be visually integrated into the product rather than feeling like an unrelated game.
+
+### Navigation
+
+Use a simple bottom navigation bar.
+
+Recommended tabs:
+
+1. Home.
+2. Food Log.
+3. Learn.
+4. Progress.
+5. Profile.
+
+Keep the primary food-logging action immediately accessible.
+
+---
+
+# 7. MVP FEATURES
+
+## FEATURE 1: Onboarding and Personalisation
+
+Create a short, friendly onboarding experience.
+
+Collect only information necessary to make the application useful.
+
+Fields:
+- Name.
+- Age or date of birth.
+- Sex, where needed for calorie estimation.
+- Current weight.
+- Height.
+- Activity level.
+- Primary goal.
+- Optional target weight.
+
+Goals:
+- Lose weight.
+- Gain weight.
+- Build muscle.
+- Maintain weight.
+- Eat healthier.
+
+Ask about dietary preferences and allergies where relevant.
+
+Health conditions and pregnancy-related information should be optional and collected only when necessary for safety.
+
+Do not collect blood type or genotype unless a clear, justified product feature requires it.
+
+Make onboarding simple, with a visible progress indicator.
+
+Users should be able to edit their profile later.
+
+For users under 18, do not provide weight-loss or weight-gain calorie prescriptions. Offer general educational tracking with appropriate safeguards.
+
+## FEATURE 2: Nigerian Food Intelligence Database
+
+This is one of the most important parts of Chopwell.
+
+Create an initial database of approximately 50–70 common Nigerian foods.
+
+Organise foods into categories:
+
+- Rice and grains.
+- Swallows.
+- Soups and stews.
+- Proteins.
+- Vegetables.
+- Fruits.
+- Snacks.
+- Street foods.
+- Drinks.
+- Dairy and alternatives.
+- Other common foods.
+
+Include foods such as:
+
+Jollof rice, fried rice, white rice, ofada rice, eba, amala, fufu, pounded yam, semo, egusi, efo riro, ogbono, okra soup, afang soup, vegetable soup, ewedu, moi moi, akara, beans, boiled yam, fried yam, boiled plantain, dodo, suya, grilled fish, fried fish, chicken, beef, ponmo, pap, garri, bread, noodles, pepper soup, puff puff, chin chin, meat pie, zobo, kunu, groundnut, banana, orange, watermelon, and water.
+
+Each food should support:
+
+- Food name.
+- Alternative names.
+- Local spellings.
+- Food category.
+- Calories per 100g where available.
+- Protein.
+- Carbohydrates.
+- Fat.
+- Fibre where available.
+- Portion options.
+- Preparation method.
+- Data-confidence status.
+- Source information.
+
+### Nigerian portion measurements
+
+Support familiar measurements:
+
+- Derica.
+- Cup.
+- Plate.
+- Wrap.
+- Piece.
+- Tablespoon.
+- Serving spoon.
+- Sachet.
+- Bottle.
+- Small, medium, and large portions.
+
+Every portion must map to a gram estimate.
+
+Allow different portion values for different foods.
+
+Do not assume one plate of rice has the same weight as one plate of beans.
+
+### Cooking methods
+
+Where relevant, distinguish:
+
+- Boiled.
+- Fried.
+- Grilled.
+- Roasted.
+- Steamed.
+- Prepared with light oil.
+- Prepared with normal oil.
+- Prepared with heavy oil.
+
+Food entries should reflect preparation differences where reliable data is available.
+
+For street food and meals from restaurants, clearly explain that portion sizes and nutritional values vary.
+
+### Food search
+
+Implement:
+- Fuzzy search.
+- Alternative-name search.
+- Category browsing.
+- Recently logged foods.
+- Favourite foods.
+- Popular foods.
+
+Examples:
+- Ofe onugbu = bitterleaf soup.
+- Akara = bean cake.
+- Dodo = fried plantain.
+
+Include a "Can't find your food?" feature.
+
+Users should be able to submit a missing food request or create a custom food entry.
+
+## FEATURE 3: Food Logging and Calorie Tracking
+
+Food logging must be one of the fastest experiences in the application.
+
+Target:
+- Under 30 seconds.
+- Under 5 taps for common foods.
+
+Users should be able to:
+
+1. Search for a food.
+2. Select a portion.
+3. Choose a meal.
+4. Add it to their daily log.
+
+Meal categories:
+- Breakfast.
+- Lunch.
+- Dinner.
+- Snacks.
+
+Support:
+- Quick logging.
+- Recent foods.
+- Favourite foods.
+- Log again.
+- Edit entries.
+- Delete entries.
+- Undo actions.
+
+### Composite meals
+
+Allow users to log meals containing multiple foods.
+
+Examples:
+- Jollof rice + fried plantain + chicken.
+- Eba + egusi soup + assorted meat.
+- Rice + stew + fish.
+
+Users should be able to save frequently eaten combinations as favourite meals.
+
+### Custom foods
+
+Allow users to enter:
+- Food name.
+- Portion.
+- Estimated calories.
+- Optional macros.
+- Food category.
+
+Clearly label user-entered values.
+
+## FEATURE 4: Personal Calorie and Nutrition Engine
+
+Build a deterministic nutrition calculation engine.
+
+Use pure functions in `/src/engine/`.
+
+### Calorie calculations
+
+For eligible adults, use the Mifflin-St Jeor equation for estimated BMR.
+
+Calculate TDEE using activity multipliers:
+
+- Sedentary: 1.2.
+- Lightly active: 1.375.
+- Moderately active: 1.55.
+- Very active: 1.725.
+
+Provide configurable goal adjustments for weight loss, weight gain, and maintenance.
+
+Do not automatically prescribe aggressive deficits or surpluses.
+
+Use sensible conservative defaults and clearly label all outputs as estimates.
+
+Do not provide calorie prescriptions to minors, pregnant or breastfeeding users, or users for whom weight-related targets may be unsafe.
+
+Provide maintenance or general tracking alternatives where appropriate.
+
+Allow users to track meals without enabling calorie targets.
+
+### Daily dashboard calculations
+
+Show:
+- Daily calorie target, when appropriate.
+- Calories consumed.
+- Remaining calories.
+- Protein consumed.
+- Carbohydrates consumed.
+- Fat consumed.
+- Water consumed.
+
+Every calculation must update immediately after food logging.
+
+### Nutrition breakdown
+
+Display simple visual representations of:
+- Protein.
+- Carbohydrates.
+- Fat.
+- Fibre, where data exists.
+- Food group variety.
+
+Avoid presenting arbitrary food-class proportions as medically established recommendations.
+
+Use educational language and explain how estimates are calculated.
+
+## FEATURE 5: Food Balance and Personalised Insights
+
+Help users understand their eating patterns.
+
+Examples:
+- "You have logged very few vegetables today."
+- "Your meals today included several protein sources."
+- "You have not logged any fruit this week."
+- "Your protein intake has been lower than your personal target."
+
+Only generate insights when supported by actual logged information.
+
+Avoid shaming language.
+
+Provide a simple explanation behind each insight.
+
+Create a weekly review that shows:
+- Average daily calories.
+- Average protein intake.
+- Food variety.
+- Water consistency.
+- Logging consistency.
+- Changes in weight, if tracked.
+- Positive habits.
+- Areas for improvement.
+
+All recommendations should be general educational suggestions, not clinical prescriptions.
+
+## FEATURE 6: Gamification Engine
+
+Gamification is a core feature of Chopwell.
+
+It must be functional in the MVP.
+
+Build a separate gamification engine in `/src/engine/gamification/`.
+
+### XP system
+
+Users earn XP for meaningful actions.
+
+Examples:
+- Logging a meal.
+- Completing a daily nutrition lesson.
+- Completing a daily mission.
+- Tracking water.
+- Completing a weekly challenge.
+- Maintaining a consistent learning streak.
+
+Create configurable XP values.
+
+Prevent users from repeatedly earning unlimited XP for the same action.
+
+### Streaks
+
+Track:
+- Daily food logging streak.
+- Learning streak.
+- Water tracking streak.
+
+Allow missed days without guilt.
+
+Do not encourage users to eat less or skip meals to maintain a streak.
+
+### Achievements and badges
+
+Create achievements such as:
+
+- First Meal Logged.
+- Food Explorer.
+- Hydration Starter.
+- Three-Day Streak.
+- Seven-Day Streak.
+- Nigerian Food Expert.
+- Nutrition Learner.
+- Consistency Champion.
+
+Each achievement should have:
+- Name.
+- Description.
+- Icon.
+- Unlock condition.
+- XP reward.
+- Locked and unlocked states.
+
+### Daily missions
+
+Examples:
+- Log your breakfast.
+- Discover a new Nigerian food.
+- Complete today's nutrition lesson.
+- Track your water intake.
+- Add a fruit to your food log.
+
+Missions should be achievable and varied.
+
+### Weekly challenges
+
+Examples:
+- Log meals for five days.
+- Learn about five Nigerian foods.
+- Complete three nutrition lessons.
+- Improve consistency in water tracking.
+
+Do not make weight loss or calorie restriction a competitive challenge.
+
+### Progress levels
+
+Create a simple level progression system.
+
+Example:
+- Beginner.
+- Food Explorer.
+- Nutrition Learner.
+- Healthy Habit Builder.
+- Chopwell Champion.
+
+Levels should reward engagement and learning, not body weight or calorie restriction.
+
+## FEATURE 7: Interactive Nutrition Learning
+
+Create a dedicated Learn tab.
+
+This is a major differentiator.
+
+Chopwell should help users understand nutrition through short, engaging lessons.
+
+Lessons should be:
+- Short.
+- Practical.
+- Interactive.
+- Beginner-friendly.
+- Relevant to Nigerian foods.
+
+Example lesson topics:
+
+1. Understanding calories.
+2. What makes a balanced meal?
+3. Protein in Nigerian foods.
+4. Understanding carbohydrates.
+5. How cooking methods affect calories.
+6. Portion sizes explained.
+7. Understanding food labels.
+8. Hydration and everyday habits.
+9. Healthy food choices on a student budget.
+10. Understanding food variety.
+
+### Lesson experience
+
+Each lesson should contain:
+- A short introduction.
+- Simple explanations.
+- Nigerian food examples.
+- Visual illustrations or food cards.
+- One or more interactive questions.
+- A completion screen.
+- XP rewards.
+
+Example:
+
+**Lesson: Where does your protein come from?**
+
+Explain protein using familiar examples such as eggs, beans, fish, chicken, moi moi, and groundnuts.
+
+Follow the lesson with a short quiz.
+
+Example question:
+
+"Which of these foods provides protein?"
+
+- Beans.
+- Soft drink.
+- Sugar.
+- Zobo.
+
+Give immediate feedback and explain the answer.
+
+Store lesson completion and quiz progress locally.
+
+The first release should include at least 10 complete lessons.
+
+Do not make lessons depend on AI generation.
+
+## FEATURE 8: Water Tracking
+
+Allow users to:
+- Set a personal water tracking goal.
+- Add cups.
+- Add bottles.
+- Add sachets.
+- View daily progress.
+- Track consistency.
+
+Use familiar Nigerian water measurements where possible.
+
+Avoid presenting a single water target as medically appropriate for everyone.
+
+Allow users to customise their target.
+
+## FEATURE 9: Weight and Habit Progress
+
+Provide a progress screen showing:
+
+- Weight history, if users choose to track it.
+- Goal progress, where appropriate.
+- Weekly calorie averages.
+- Protein trends.
+- Hydration progress.
+- Learning progress.
+- Logging streaks.
+- XP and levels.
+- Achievements.
+
+Never make weight the only measure of success.
+
+Celebrate consistent tracking, learning, and healthy habit development.
+
+## FEATURE 10: Settings and Privacy
+
+Include:
+- Edit profile.
+- Change goals.
+- Units.
+- Theme.
+- Reminders.
+- Data export.
+- Delete account and local data.
+- Consent management.
+- How Chopwell works.
+- Medical disclaimer.
+- Feedback.
+
+Allow users to use core local features without an account.
+
+Keep sensitive information to a minimum.
+
+---
+
+# 8. SCREEN STRUCTURE
+
+Build these screens for the MVP.
+
+### Pre-onboarding
+1. Splash screen.
+2. Welcome screen.
+3. Product introduction.
+4. Sign up / Log in, if authentication is implemented.
+5. Privacy and disclaimer.
+
+### Onboarding
+6. About you.
+7. Body measurements.
+8. Activity level.
+9. Goal selection.
+10. Personalisation summary.
+
+### Main application
+11. Home dashboard.
+12. Food search.
+13. Food categories.
+14. Food details.
+15. Portion selector.
+16. Add food.
+17. Composite meal builder.
+18. Custom food form.
+19. Daily food log.
+20. Food balance insights.
+21. Learn home.
+22. Lesson detail.
+23. Interactive quiz.
+24. Lesson completion.
+25. Daily missions.
+26. Weekly challenges.
+27. Achievements.
+28. Progress and statistics.
+29. Water tracker.
+30. Profile.
+31. Settings.
+32. Privacy and data.
+33. Feedback.
+34. Empty states and error screens.
+
+Do not create unnecessary screens that duplicate functionality.
+
+Use bottom sheets or modals for simple interactions where appropriate.
+
+---
+
+# 9. DATA MODELS
+
+Define TypeScript interfaces for:
+
+- UserProfile.
+- Food.
+- FoodAlias.
+- PortionOption.
+- NutrientProfile.
+- FoodLogEntry.
+- CompositeMeal.
+- WaterEntry.
+- NutritionGoal.
+- WeightEntry.
+- NutritionInsight.
+- Lesson.
+- QuizQuestion.
+- LessonProgress.
+- DailyMission.
+- WeeklyChallenge.
+- Achievement.
+- UserXP.
+- UserStreak.
+- Reminder.
+- ConsentRecord.
+- FeedbackItem.
+
+Keep models clean and reusable.
+
+---
+
+# 10. OFFLINE-FIRST ARCHITECTURE
+
+The application must work without an internet connection for its main features.
+
+Use IndexedDB through Dexie.
+
+Persist:
+- User profile.
+- Food database.
+- Food logs.
+- Custom foods.
+- Favourite meals.
+- Water logs.
+- Weight history.
+- Lesson progress.
+- XP.
+- Achievements.
+- Streaks.
+- Settings.
+
+Create repository functions so the application can eventually use a backend.
+
+Do not require a backend for the initial prototype.
+
+Handle local date calculations using the Africa/Lagos timezone where appropriate.
+
+---
+
+# 11. SAFETY, ACCURACY AND TRUST
+
+Chopwell must be transparent about what it knows and what it estimates.
+
+### Food data
+
+Every food should have a confidence label and source where available.
+
+Do not fabricate nutritional values or sources.
+
+### Calorie recommendations
+
+Clearly communicate that calculated calorie requirements are estimates.
+
+Use safety checks before generating weight-related targets.
+
+Do not provide weight-loss prescriptions for:
+- Users under 18.
+- Pregnant users.
+- Breastfeeding users.
+- Users who are underweight.
+- Users with relevant safety concerns.
+
+Where appropriate, recommend speaking with a qualified healthcare professional.
+
+### Health conditions
+
+Do not generate personalised medical dietary rules for diabetes, kidney disease, hypertension, sickle cell, or other conditions.
+
+Users may still use general food logging where appropriate, accompanied by clear limitations and professional guidance.
+
+### Gamification safety
+
+Never:
+- Reward users for eating fewer calories.
+- Celebrate skipped meals.
+- Encourage extreme restriction.
+- Shame users for missed days.
+- Rank users by weight loss.
+- Make streaks depend on calorie restriction.
+
+### Privacy
+
+Collect only the data needed.
+
+Provide a clear explanation of how personal information is used.
+
+Make data export and deletion functional.
+
+---
+
+# 12. ANALYTICS AND PRODUCT LEARNING
+
+Create lightweight local analytics to understand product usage.
+
+Track:
+- Onboarding completion.
+- Time taken to log meals.
+- Foods frequently searched.
+- Foods users cannot find.
+- Lessons completed.
+- Quiz performance.
+- Mission completion.
+- XP earned.
+- Feature usage.
+
+Do not collect unnecessary sensitive information.
+
+Include a way for users to request missing Nigerian foods.
+
+This feedback should help improve the food database over time.
+
+---
+
+# 13. MVP BUILD PRIORITIES
+
+Build in the following order.
+
+### Phase 1 — Product Foundation
+- Project setup.
+- Design system.
+- Responsive layout.
+- Bottom navigation.
+- Application state.
+- IndexedDB.
+- Data models.
+
+### Phase 2 — Nigerian Food Intelligence
+- Food database.
+- Food categories.
+- Search and aliases.
+- Portion measurements.
+- Nutritional information.
+- Custom food creation.
+
+### Phase 3 — Personal Nutrition Tracking
+- Onboarding.
+- Profile.
+- Calorie calculation engine.
+- Goal selection.
+- Food logging.
+- Composite meals.
+- Daily dashboard.
+- Nutrition breakdown.
+
+### Phase 4 — Gamification
+- XP engine.
+- Streaks.
+- Daily missions.
+- Achievements.
+- Levels.
+- Weekly challenges.
+
+### Phase 5 — Interactive Learning
+- Learn tab.
+- Initial 10 lessons.
+- Interactive quizzes.
+- Lesson progress.
+- XP rewards.
+
+### Phase 6 — Insights and Progress
+- Food balance insights.
+- Weekly summaries.
+- Water tracking.
+- Weight tracking.
+- Progress charts.
+
+### Phase 7 — Polish
+- Offline testing.
+- Accessibility.
+- Empty states.
+- Error states.
+- Performance.
+- Privacy.
+- README.
+- Testing.
+
+Do not build a complicated admin dashboard or paid subscription system in the first MVP.
+
+Do not build the budget meal planner, AI food recognition, social feeds, or native applications yet.
+
+Keep the architecture ready for future expansion.
+
+---
+
+# 14. FUTURE FEATURES — NOT MVP
+
+Keep these outside the initial implementation:
+
+- AI-powered food recognition.
+- Camera-based meal logging.
+- Budget-aware meal planning.
+- Shopping lists.
+- Food prices by Nigerian city.
+- Social challenges.
+- Friends and leaderboards.
+- Cloud synchronisation.
+- Professional nutritionist integrations.
+- Native Android and iOS applications.
+- Premium subscriptions.
+
+Do not spend time implementing these features now.
+
+---
+
+# 15. SUCCESS CRITERIA
+
+The MVP should be considered successful when:
+
+1. A user can onboard and select a personal goal.
+2. A user can search for familiar Nigerian foods.
+3. A user can select realistic Nigerian portion measurements.
+4. A user can log individual foods and composite meals.
+5. The calorie and macro calculations update correctly.
+6. The dashboard displays meaningful daily information.
+7. Users can track water and optional weight progress.
+8. The gamification engine awards XP correctly.
+9. Streaks and achievements update correctly.
+10. Users can complete interactive nutrition lessons.
+11. The application works offline.
+12. Data persists after refreshing or reopening the application.
+13. Users can export and delete their data.
+14. The application works on a 360px mobile screen.
+15. No major feature is merely a decorative button or static mockup.
+
+---
+
+# 16. DELIVERABLES
+
+Provide:
+
+1. A fully functional React + TypeScript application.
+2. Clean and maintainable source code.
+3. A structured Nigerian food database.
+4. A working calorie and nutrition calculation engine.
+5. A working gamification engine.
+6. At least 10 interactive nutrition lessons.
+7. Functional food logging and progress tracking.
+8. Offline-first local persistence.
+9. A README with installation and development instructions.
+10. A DATA_SOURCES.md file.
+11. A DIETITIAN_REVIEW.md file.
+12. Basic tests for calculation and gamification logic.
+
+The application must run locally using:
+
+`npm install`
+
+`npm run dev`
+
+---
+
+# 17. FINAL INSTRUCTIONS TO THE AI BUILDER
+
+Before writing code:
+
+1. Understand the product and its three pillars.
+2. Present a short implementation plan.
+3. Define the architecture and data models.
+4. Identify the core user journeys.
+5. Explain any assumptions.
+
+Then begin implementation.
+
+Work in small, functional phases.
+
+After each phase:
+- Verify that the feature works.
+- Check that it integrates with existing features.
+- Fix errors before proceeding.
+- Avoid replacing working functionality with mock data.
+
+Do not stop after producing a landing page or dashboard.
+
+Do not ask for a nutritionist, API key, paid service, or external AI integration before building the MVP.
+
+Make practical assumptions and document them.
+
+**The central product principle:**
+
+Chopwell should help Nigerians understand their food, make informed eating decisions, and build healthier habits through a product that understands their everyday lives.
+
+Build something people will genuinely want to use every day.

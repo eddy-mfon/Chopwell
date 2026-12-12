@@ -1,0 +1,6 @@
+{
+  "name": "Chopwell",
+  "description": "Gamified Nigerian food intelligence and personal nutrition companion for tracking everyday meals, hydration, and healthy habits.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
